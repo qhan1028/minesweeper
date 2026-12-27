@@ -28,31 +28,31 @@ export const Cell: FC<{
   cell: CellProps;
 }> = ({ cell }) => {
   /** Context */
-  const { state$, reqOpenCell$, reqOpenSquare$, reqFlagCell$, reqShowMines$ } =
-    useContext(MinesweeperContext);
+  const { state$, reqOpenCell$, reqOpenSquare$, reqFlagCell$, reqShowMines$ } = useContext(MinesweeperContext);
   const state = useObservable(state$);
   const showMines = useObservable(reqShowMines$, false);
 
   /** Callback */
-  const handleClick = useCallback(
-    () => !cell.isFlagged && reqOpenCell$.next([cell.row, cell.column]),
-    [cell, reqOpenCell$]
-  );
+  const handleClick = useCallback(() => {
+    if (!cell.isFlagged) {
+      reqOpenCell$.next([cell.row, cell.column]);
+    }
+  }, [cell, reqOpenCell$]);
 
-  const handleDoubleClick = useCallback(
-    () =>
-      cell.isOpened &&
-      cell.surroundingFlags === cell.surroundingMines &&
-      reqOpenSquare$.next([cell.row, cell.column]),
-    [cell, reqOpenSquare$]
-  );
+  const handleDoubleClick = useCallback(() => {
+    if (cell.isOpened && cell.surroundingFlags === cell.surroundingMines) {
+      reqOpenSquare$.next([cell.row, cell.column]);
+    }
+  }, [cell, reqOpenSquare$]);
 
   const handleContextMenu = useCallback(
     (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
       e.preventDefault();
-      !cell.isOpened && reqFlagCell$.next([cell.row, cell.column]);
+      if (!cell.isOpened) {
+        reqFlagCell$.next([cell.row, cell.column]);
+      }
     },
-    [cell, reqFlagCell$]
+    [cell, reqFlagCell$],
   );
 
   /** Render */
@@ -60,16 +60,10 @@ export const Cell: FC<{
     <Box
       className={classes.root}
       sx={{
-        color: cell.isFlagged
-          ? "gray"
-          : cell.isMine
-          ? "black"
-          : CellColor[cell.surroundingMines],
+        color: cell.isFlagged ? "gray" : cell.isMine ? "black" : CellColor[cell.surroundingMines],
         backgroundColor: cell.isOpened && cell.isMine ? "red" : "lightgrey",
         borderWidth: cell.isOpened ? 1 : 2.5,
-        borderColor: cell.isOpened
-          ? "darkgray"
-          : "white darkgray darkgray white",
+        borderColor: cell.isOpened ? "darkgray" : "white darkgray darkgray white",
         cursor: cell.isOpened ? "default" : "pointer",
       }}
       onClick={handleClick}
@@ -78,10 +72,7 @@ export const Cell: FC<{
     >
       {cell.isFlagged ? (
         <Flag className={classes.icon} />
-      ) : cell.isOpened ||
-        showMines ||
-        state === State.FAILED ||
-        state === State.SUCCEED ? (
+      ) : cell.isOpened || showMines || state === State.FAILED || state === State.SUCCEED ? (
         cell.isMine ? (
           <NewReleases className={classes.icon} />
         ) : (

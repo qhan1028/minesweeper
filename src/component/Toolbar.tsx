@@ -13,7 +13,7 @@ import { Timer } from "@/component/Timer";
 import classes from "./Toolbar.module.css";
 import { useObservable } from "react-use";
 
-export const Toolbar: FC<{}> = ({}) => {
+export const Toolbar: FC = () => {
   /** Context */
   const { state$, reqReset$, reqShowMines$, reqOpenSettingDialog$ } = useContext(MinesweeperContext);
   const state = useObservable(state$);

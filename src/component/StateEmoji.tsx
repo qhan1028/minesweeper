@@ -7,7 +7,6 @@ import { FC, useContext } from "react";
 import { Button } from "@mui/material";
 import { MinesweeperContext } from "@/context/MinesweeperContext";
 import { State } from "@/types/state";
-import classes from "./StateEmoji.module.css";
 import { useObservable } from "react-use";
 
 export const StateEmoji: FC = () => {
@@ -21,12 +20,12 @@ export const StateEmoji: FC = () => {
       {state === State.INIT
         ? "😐"
         : state === State.START || state === State.PLAYING
-        ? "🧐"
-        : state === State.SUCCEED
-        ? "😎"
-        : state === State.FAILED
-        ? "😵"
-        : ""}
+          ? "🧐"
+          : state === State.SUCCEED
+            ? "😎"
+            : state === State.FAILED
+              ? "😵"
+              : ""}
     </Button>
   );
 };

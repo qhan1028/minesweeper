@@ -10,28 +10,22 @@ import { State } from "@/types/state";
 import { TimeText } from "@/types/time";
 import classes from "./Timer.module.css";
 import { msToString } from "@/util/time";
-import { useObservable } from "react-use";
 
 const DefaultTimeText: TimeText = { hour: "00", min: "00", sec: "00" };
 
 export const Timer: FC = () => {
   /** Context */
   const { state$ } = useContext(MinesweeperContext);
-  const state = useObservable(state$);
 
   /** State */
-  const [startTimestamp, setStartTimestamp] = useState<number>(Date.now());
+  const [startTimestamp, setStartTimestamp] = useState<number>(0);
   const [timerActivated, setTimerActivated] = useState<boolean>(false);
-  const [timeElapsedText, setTimeElapsedText] =
-    useState<TimeText>(DefaultTimeText);
+  const [timeElapsedText, setTimeElapsedText] = useState<TimeText>(DefaultTimeText);
 
   /** Timer */
   useEffect(() => {
     if (timerActivated) {
-      const interval = setInterval(
-        () => setTimeElapsedText(msToString(Date.now() - startTimestamp)),
-        1000
-      );
+      const interval = setInterval(() => setTimeElapsedText(msToString(Date.now() - startTimestamp)), 1000);
 
       return () => {
         clearInterval(interval);
@@ -70,9 +64,7 @@ export const Timer: FC = () => {
   /** Render */
   return (
     <Box className={classes.root}>
-      <Box className={classes["digits-background"]}>
-        {timeElapsedText.hour !== "00" ? "88:" : null}88:88
-      </Box>
+      <Box className={classes["digits-background"]}>{timeElapsedText.hour !== "00" ? "88:" : null}88:88</Box>
       <Box className={classes["digits-foreground"]}>
         {timeElapsedText.hour !== "00" ? timeElapsedText.hour + ":" : null}
         {timeElapsedText.min}:{timeElapsedText.sec}
