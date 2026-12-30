@@ -9,7 +9,7 @@ import { Message as MessageProps } from "@/types/message";
 import { MinesweeperContext } from "@/context/MinesweeperContext";
 import { State } from "@/types/state";
 
-export const Message: FC = ({}) => {
+export const Message: FC = () => {
   /** Context */
   const { state$, reqMessage$ } = useContext(MinesweeperContext);
 

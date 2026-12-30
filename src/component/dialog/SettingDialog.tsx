@@ -46,48 +46,45 @@ export const SettingDialog: FC = () => {
     setNewConfig(oldConfig);
   }, [oldConfig, reqOpenSettingDialog$]);
 
-  const handleSave = useCallback(
-    (e: React.MouseEvent<HTMLButtonElement>) => {
-      const { rows, columns, mines } = newConfig;
-      const maxMines = rows * columns - 1;
+  const handleSave = useCallback(() => {
+    const { rows, columns, mines } = newConfig;
+    const maxMines = rows * columns - 1;
 
-      if (rows < 1) {
-        reqMessage$.next({
-          severity: "warning",
-          text: "The number of rows could not smaller than 1",
-        });
-      } else if (rows > 25) {
-        reqMessage$.next({
-          severity: "warning",
-          text: "The number of rows could not larger than 25",
-        });
-      } else if (columns < 1) {
-        reqMessage$.next({
-          severity: "warning",
-          text: "The number of columns could not smaller than 1",
-        });
-      } else if (columns > 50) {
-        reqMessage$.next({
-          severity: "warning",
-          text: "The number of columns could not larger than 50",
-        });
-      } else if (mines > maxMines) {
-        reqMessage$.next({
-          severity: "warning",
-          text: `The number of mines could not larger than ${maxMines}`,
-        });
-      } else if (mines < 1) {
-        reqMessage$.next({
-          severity: "warning",
-          text: `The number of mines could not smaller than 1`,
-        });
-      } else {
-        config$.next(newConfig);
-        reqOpenSettingDialog$.next(false);
-      }
-    },
-    [config$, newConfig, reqMessage$, reqOpenSettingDialog$],
-  );
+    if (rows < 1) {
+      reqMessage$.next({
+        severity: "warning",
+        text: "The number of rows could not smaller than 1",
+      });
+    } else if (rows > 25) {
+      reqMessage$.next({
+        severity: "warning",
+        text: "The number of rows could not larger than 25",
+      });
+    } else if (columns < 1) {
+      reqMessage$.next({
+        severity: "warning",
+        text: "The number of columns could not smaller than 1",
+      });
+    } else if (columns > 50) {
+      reqMessage$.next({
+        severity: "warning",
+        text: "The number of columns could not larger than 50",
+      });
+    } else if (mines > maxMines) {
+      reqMessage$.next({
+        severity: "warning",
+        text: `The number of mines could not larger than ${maxMines}`,
+      });
+    } else if (mines < 1) {
+      reqMessage$.next({
+        severity: "warning",
+        text: `The number of mines could not smaller than 1`,
+      });
+    } else {
+      config$.next(newConfig);
+      reqOpenSettingDialog$.next(false);
+    }
+  }, [config$, newConfig, reqMessage$, reqOpenSettingDialog$]);
 
   /** Render */
   return (
