@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Minesweeper } from "@/component/Minesweeper";
+import { SettingDialog } from "@/component/dialog/SettingDialog";
 import { MinesweeperContext, MinesweeperContextProps } from "@/context/MinesweeperContext";
+import { ThemeProvider } from "@/theme/ThemeProvider";
 import { Config } from "@/types/config";
 import { Message } from "@/types/message";
 import { State } from "@/types/state";
@@ -58,5 +60,26 @@ describe("Minesweeper component", () => {
 
     expect(context.state$.value).toBe(State.INIT);
     expect(screen.getByText("😐")).toBeInTheDocument();
+  });
+
+  it("renders SettingDialog inside ThemeProvider without console errors", () => {
+    const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const context = createTestContext({ rows: 9, columns: 9, mines: 10 });
+    context.reqOpenSettingDialog$.next(true);
+
+    try {
+      render(
+        <ThemeProvider>
+          <MinesweeperContext.Provider value={context}>
+            <SettingDialog />
+          </MinesweeperContext.Provider>
+        </ThemeProvider>,
+      );
+
+      expect(screen.getByText("Settings")).toBeInTheDocument();
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
   });
 });

@@ -2,6 +2,9 @@
   "name": "minesweeper",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -24,21 +27,24 @@
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/jest-dom": "~6.9.1",
     "@testing-library/react": "^16.3.3",
     "@types/lodash": "^4.17.28",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-react": "^4.7.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "husky": "^9.1.7",
-    "jsdom": "^31.3.0",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
-    "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  },
+  "resolutions": {
+    "vite": "^6.4.6"
   },
   "prettier": {
     "trailingComma": "all",

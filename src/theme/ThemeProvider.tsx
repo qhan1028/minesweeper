@@ -11,85 +11,76 @@ import {
 } from "@mui/material";
 import { FC, HTMLAttributes, useMemo } from "react";
 
-export const ThemeProvider: FC<HTMLAttributes<HTMLDivElement>> = ({
-  children,
-}) => {
-  const options = useMemo(
-    () =>
-      ({
-        palette: {
-          primary: { main: "#808080" },
-        },
-        typography: {
-          fontFamily: "roboto",
-        },
-        components: {
-          MuiButton: {
-            styleOverrides: {
-              root: {
-                textTransform: "unset",
-                fontWeight: "bold",
-                minWidth: "unset",
-                minHeight: "unset",
-                lineHeight: 1,
-                padding: 4,
-                borderRadius: 0,
-                borderStyle: "solid",
-                borderWidth: 2.5,
-                borderColor: "white darkgray darkgray white",
-                "&:active": {
-                  borderColor: "darkgray",
-                },
-                "&:disabled": {
-                  background: "lightgray",
-                },
+export const ThemeProvider: FC<HTMLAttributes<HTMLDivElement>> = ({ children }) => {
+  const options = useMemo<ThemeOptions>(
+    () => ({
+      palette: {
+        primary: { main: "#808080" },
+      },
+      typography: {
+        fontFamily: "roboto",
+      },
+      components: {
+        MuiButton: {
+          styleOverrides: {
+            root: {
+              textTransform: "unset",
+              fontWeight: "bold",
+              minWidth: "unset",
+              minHeight: "unset",
+              lineHeight: 1,
+              padding: 4,
+              borderRadius: 0,
+              borderStyle: "solid",
+              borderWidth: 2.5,
+              borderColor: "white darkgray darkgray white",
+              "&:active": {
+                borderColor: "darkgray",
+              },
+              "&:disabled": {
+                background: "lightgray",
               },
             },
-            defaultProps: {
-              disableRipple: true,
-              variant: "contained",
-              size: "small",
-            },
           },
-          MuiDialog: {
-            defaultProps: { PaperProps: { sx: { borderRadius: 2 } } },
-          },
-          MuiDialogTitle: {
-            styleOverrides: { root: { padding: 16, lineHeight: 1 } },
-          },
-          MuiDialogContent: { styleOverrides: { root: { padding: 24 } } },
-          MuiDialogActions: { styleOverrides: { root: { padding: 16 } } },
-          MuiTextField: {
-            defaultProps: { size: "small" },
-          },
-          MuiOutlinedInput: {
-            defaultProps: {
-              size: "small",
-              autoComplete: "off",
-              autoCorrect: "off",
-            },
-          },
-          MuiFormControl: {
-            styleOverrides: { flexDirection: "row", alignItems: "baseline" },
+          defaultProps: {
+            disableRipple: true,
+            variant: "contained",
+            size: "small",
           },
         },
-      } as ThemeOptions),
-    []
+        MuiDialog: {
+          defaultProps: { slotProps: { paper: { sx: { borderRadius: 2 } } } },
+        },
+        MuiDialogTitle: {
+          styleOverrides: { root: { padding: 16, lineHeight: 1 } },
+        },
+        MuiDialogContent: { styleOverrides: { root: { padding: 24 } } },
+        MuiDialogActions: { styleOverrides: { root: { padding: 16 } } },
+        MuiTextField: {
+          defaultProps: { size: "small" },
+        },
+        MuiOutlinedInput: {
+          defaultProps: {
+            size: "small",
+            autoComplete: "off",
+            autoCorrect: "off",
+          },
+        },
+        MuiFormControl: {
+          styleOverrides: { root: { flexDirection: "row", alignItems: "baseline" } },
+        },
+      },
+    }),
+    [],
   );
 
-  const theme = useMemo(
-    () => responsiveFontSizes(createThemeV5(options)),
-    [options]
-  );
+  const theme = useMemo(() => responsiveFontSizes(createThemeV5(options)), [options]);
 
   /** Render */
   return (
     <ThemeProviderV5 theme={theme}>
       <CssBaseline />
-      <link
-        href="https://fonts.cdnfonts.com/css/digital-numbers"
-        rel="stylesheet"
-      ></link>
+      <link href="https://fonts.cdnfonts.com/css/digital-numbers" rel="stylesheet"></link>
       {children}
     </ThemeProviderV5>
   );
